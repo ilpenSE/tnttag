@@ -1,0 +1,12 @@
+name: TNTTag
+version: '1.0'
+main: dev.ilpen.tnttag.TNTTag
+api-version: '1.21'
+authors: [ ilpeN ]
+description: Simple TNT Tag plugin
+commands:
+  tnttag:
+    usage: /<commands> [border|help]
+    description: Main command dispatcher
+    aliases:
+      - tt

@@ -1,0 +1,5 @@
+border_center: "0.0, 0.0, 0.0" # USE COMMAS FOR SEPERATING, USE DOTS FOR FLOATING POINT NUMBERS
+period: 600 # seconds
+final_period: 100 # last 2 man standing period (seconds)
+border_size: 400 # border start size
+border_shrink_velocity: 0.1 # blocks per seconds
