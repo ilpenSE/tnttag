@@ -30,8 +30,13 @@ public final class TNTTag extends JavaPlugin {
     log("Hello from TNT Tag!");
     commandManager = new CommandManager();
 
-    commandManager.registerCommand("border", new BorderCmd(), new BorderCompleter());
-    commandManager.registerCommand("help", new HelpCmd(), new EmptyCompleter());
+    TTCommand borderCmd = new TTCommand("border", "Sets or gets world border",
+        "[center|size|shrink_velocity] [get|set]", new BorderCmd(), new BorderCompleter(), true);
+    TTCommand helpCmd = new TTCommand("help", "Help about TNTTag's commands",
+        "", new HelpCmd(), new EmptyCompleter(), false);
+
+    commandManager.registerCommand("border", borderCmd);
+    commandManager.registerCommand("help", helpCmd);
 
     this.getCommand("tnttag").setExecutor(new CommandDispatcher());
     this.getCommand("tnttag").setTabCompleter(new TabCompleterDispatcher());

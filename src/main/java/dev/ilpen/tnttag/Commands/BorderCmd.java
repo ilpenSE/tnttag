@@ -63,10 +63,7 @@ public class BorderCmd implements CommandExecutor {
       case "center" -> handleCenter(isGet, newArgs, commandSender);
       case "size" -> handleSize(isGet, newArgs, commandSender);
       case "shrink_velocity" -> handleShrinkVelocity(isGet, newArgs, commandSender);
-      default -> {
-        sendError(commandSender, INVALID_COMMAND);
-        yield false;
-      }
+      default -> sendError(commandSender, INVALID_COMMAND);
     };
   }
 

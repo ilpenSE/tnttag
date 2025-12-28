@@ -2,11 +2,14 @@ package dev.ilpen.tnttag;
 
 import org.bukkit.Location;
 
+import java.util.Locale;
+
 public class Utils {
   public static final String INVALID_COMMAND = "Please enter a valid command!";
   public static final String INVALID_POS_ERR_MSG = "Please enter a valid world position!";
   public static final String INVALID_SIZE_ERR_MSG = "Please enter a valid size!";
   public static final String INVALID_SHRINK_VEL_ERR_MSG = "Please enter a valid shrink velocity! Max: 100";
+  public static final String DASHES = "-".repeat(8);
   public static double MC_MAX_WORLD = 3e6;
   public static double MC_MIN_WORLD = -3e6;
 
@@ -48,5 +51,13 @@ public class Utils {
     y = Double.parseDouble(splitted[1].trim());
     z = Double.parseDouble(splitted[2].trim());
     return new Location(TNTTag.getOverWorld(), x, y, z);
+  }
+
+  public static String capitalizeString(String str, Locale locale) {
+    return str.substring(0, 1).toUpperCase(locale) + str.substring(1).toUpperCase(locale);
+  }
+
+  public static String capitalizeString(String str) {
+    return capitalizeString(str, Locale.ROOT);
   }
 }
