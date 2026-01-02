@@ -1,6 +1,9 @@
 package dev.ilpen.tnttag.ArgValidator;
 
+import dev.ilpen.tnttag.Utils;
+import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 
 public class ArgValidator {
   /**
@@ -24,8 +27,24 @@ public class ArgValidator {
     // too many args ignored
     for (int i = 0; i < specs.length; i++) {
       try {
-        parsed[i] = specs[i].type().parse(args[i]);
+        var spec = specs[i];
+        var a = args[i];
+        if (spec.type() == ArgType.POSITION) {
+          boolean isPlayerRelative = a.charAt(0) == '~';
+          if (!isPlayerRelative) {
+            parsed[i] = spec.type().parse(a);
+            continue;
+          }
+
+          if (!(sender instanceof Player)) throw new Exception();
+          Location pl = ((Player) sender).getLocation();
+          double playerLoc = spec.name().equals("x") ? pl.getX() : (spec.name().equals("y") ? pl.getY() : pl.getZ());
+          parsed[i] = Utils.parseLocation(a, playerLoc);
+          continue;
+        }
+        parsed[i] = spec.type().parse(a);
       } catch (Exception e) {
+        e.printStackTrace(System.err);
         return null;
       }
     }

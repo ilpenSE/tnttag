@@ -10,7 +10,7 @@ import java.util.List;
 public class TabCompleterDispatcher implements TabCompleter {
   @Override
   public List<String> onTabComplete(CommandSender commandSender, Command command, String s, String[] args) {
-    if (args.length == 0) return TNTTag.commandManager.getAllCommandStrings();
+    if (args.length == 1) return TNTTag.commandManager.getAllCommandStrings();
 
     String cmd = args[0];
     String[] newArgs = Arrays.copyOfRange(args, 1, args.length);

@@ -4,6 +4,7 @@ import dev.ilpen.tnttag.Commands.BorderCmd;
 import dev.ilpen.tnttag.Commands.HelpCmd;
 import dev.ilpen.tnttag.TabCompleters.BorderCompleter;
 import dev.ilpen.tnttag.TabCompleters.EmptyCompleter;
+import dev.ilpen.tnttag.TabCompleters.HelpCompleter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -27,13 +28,12 @@ public final class TNTTag extends JavaPlugin {
     saveConfig();
     ensureConfigs();
 
-    log("Hello from TNT Tag!");
     commandManager = new CommandManager();
 
     TTCommand borderCmd = new TTCommand("border", "Sets or gets world border",
         "[center|size|shrink_velocity] [get|set]", new BorderCmd(), new BorderCompleter(), true);
     TTCommand helpCmd = new TTCommand("help", "Help about TNTTag's commands",
-        "", new HelpCmd(), new EmptyCompleter(), false);
+        "[<empty>|<command_name>]", new HelpCmd(), new HelpCompleter(), false);
 
     commandManager.registerCommand("border", borderCmd);
     commandManager.registerCommand("help", helpCmd);
@@ -44,7 +44,7 @@ public final class TNTTag extends JavaPlugin {
 
   @Override
   public void onDisable() {
-    log("TNT tag closed");
+    log("Saving TNT Tag config...");
     saveConfig();
   }
 
