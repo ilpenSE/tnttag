@@ -2,6 +2,8 @@ package dev.ilpen.tnttag;
 
 import dev.ilpen.tnttag.Commands.BorderCmd;
 import dev.ilpen.tnttag.Commands.HelpCmd;
+import dev.ilpen.tnttag.Commands.StartCmd;
+
 import dev.ilpen.tnttag.TabCompleters.BorderCompleter;
 import dev.ilpen.tnttag.TabCompleters.EmptyCompleter;
 import dev.ilpen.tnttag.TabCompleters.HelpCompleter;
@@ -9,6 +11,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
@@ -19,6 +22,7 @@ public final class TNTTag extends JavaPlugin {
   FileConfiguration configuration = getConfig();
   public static TNTTag instance;
   public static CommandManager commandManager;
+	public static TNTManager tntManager;
   public static boolean isStarted = false;
 
   @Override
@@ -29,14 +33,18 @@ public final class TNTTag extends JavaPlugin {
     ensureConfigs();
 
     commandManager = new CommandManager();
+		tntManager = new TNTManager();
 
     TTCommand borderCmd = new TTCommand("border", "Sets or gets world border",
         "[center|size|shrink_velocity] [get|set]", new BorderCmd(), new BorderCompleter(), true);
     TTCommand helpCmd = new TTCommand("help", "Help about TNTTag's commands",
         "[<empty>|<command_name>]", new HelpCmd(), new HelpCompleter(), false);
-
+		TTCommand startCmd = new TTCommand("start", "Start the TNT Tag game",
+																			 "", new StartCmd(), new EmptyCompleter(), true);
+		
     commandManager.registerCommand("border", borderCmd);
     commandManager.registerCommand("help", helpCmd);
+		commandManager.registerCommand("start", startCmd);
 
     this.getCommand("tnttag").setExecutor(new CommandDispatcher());
     this.getCommand("tnttag").setTabCompleter(new TabCompleterDispatcher());
@@ -80,4 +88,12 @@ public final class TNTTag extends JavaPlugin {
       }
     }
   }
+
+	public Object gets(String k) {
+		return configuration.get(k);
+	}
+
+	public static boolean pEquals(Player p1, Player p2) {
+		return p1.getUniqueId().equals(p2.getUniqueId());
+	}
 }

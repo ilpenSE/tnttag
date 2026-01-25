@@ -68,7 +68,8 @@ public class BorderCmd implements CommandExecutor {
   }
 
   boolean handleCenter(boolean isGet, String[] args, CommandSender commandSender) {
-    if (isGet) return sendMessage(commandSender, "World center: {0}", locationToString(instance.getWorldCenter()));
+    if (isGet)
+			return sendMessage(commandSender, "World center: {0}", locationToString(instance.getWorldCenter()));
 
     // args: 0 0 0 or ~ ~ ~
     Object[] coordinates = ArgValidator.validateAndParse(commandSender, args,
@@ -100,14 +101,16 @@ public class BorderCmd implements CommandExecutor {
   }
 
   boolean handleSize(boolean isGet, String[] args, CommandSender commandSender) {
-    if (isGet) return sendMessage(commandSender, "World border size: {0}", instance.getWorldBorderSize(true));
+    if (isGet)
+			return sendMessage(commandSender, "World border size: {0}", instance.getWorldBorderSize(true));
 
     Object[] p = ArgValidator.validateAndParse(commandSender, args,
         new ArgSpec("size", ArgType.DOUBLE));
     if (p == null) return sendError(commandSender, INVALID_SIZE_ERR_MSG);
 
     double size = (double) p[0];
-    if (!isInRangeEE(size, MC_MIN_WORLD, MC_MAX_WORLD)) return sendError(commandSender, INVALID_SIZE_ERR_MSG);
+    if (!isInRangeEE(size, MC_MIN_WORLD, MC_MAX_WORLD))
+			return sendError(commandSender, INVALID_SIZE_ERR_MSG);
 
     getOverWorld().getWorldBorder().setSize(size,1);
     instance.getConfig().set("border_size", size);

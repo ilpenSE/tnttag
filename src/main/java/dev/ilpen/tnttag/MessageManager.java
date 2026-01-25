@@ -1,5 +1,6 @@
 package dev.ilpen.tnttag;
 
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -21,8 +22,18 @@ public class MessageManager {
   }
 
   // 0 = info, 1 = warning, 2 = error
-  private static void sendMessageGeneric(int level, CommandSender sender, String pattern, Object... params) {
-    Player p = null;
+  static void sendMessageGeneric(int level, CommandSender sender,
+																 String pattern, Object... params) {
+		// broadcasts if sender is NULL
+		if (sender == null) {
+			String msg = MessageFormat.format(pattern, params);
+			if (level == 0) Bukkit.broadcastMessage(PLUGIN_PREFIX + msg);
+      else if (level == 1) Bukkit.broadcastMessage(PLUGIN_PREFIX + WARN_PREFIX + msg);
+      else Bukkit.broadcastMessage(PLUGIN_PREFIX + ERROR_PREFIX + msg);
+			return;
+		}
+
+		Player p = null;
     if (sender instanceof Player) p = (Player)sender;
 
     if (p == null) {
@@ -36,6 +47,10 @@ public class MessageManager {
       else if (level == 1) p.sendMessage(PLUGIN_PREFIX + WARN_PREFIX + msg);
       else p.sendMessage(PLUGIN_PREFIX + ERROR_PREFIX + msg);
     }
+  }
+
+	public static void sendMessage(String message, Object... params) {
+		sendMessageGeneric(0, null, message, params);
   }
 
   public static boolean sendMessage(CommandSender sender, String message, Object... params) {

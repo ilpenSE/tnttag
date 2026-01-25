@@ -6,7 +6,7 @@ authors: [ ilpeN ]
 description: Simple TNT Tag plugin
 commands:
   tnttag:
-    usage: /<command> [border|help]
+    usage: /<command> [border|help|start]
     description: Main command dispatcher
     aliases:
       - tt
